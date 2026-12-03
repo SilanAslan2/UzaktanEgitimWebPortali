@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetici girişi · çağrı</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/yonetim.css">
+</head>
+<body class="y-giris">
+<main class="y-giris-kutu">
+  <form class="y-giris-kart" id="giris-formu" novalidate>
+    <div class="y-logo" aria-hidden="true">çağrı<small>YÖNETİM</small></div>
+    <h1>Yönetici girişi</h1>
+    <p class="y-alt">Bu alan yalnızca yetkili yönetim hesapları içindir.</p>
+    <label for="g-kullanici">Kullanıcı adı</label>
+    <input id="g-kullanici" name="kullanici" autocomplete="username" required>
+    <label for="g-sifre">Şifre</label>
+    <div class="pw"><input id="g-sifre" name="sifre" type="password" autocomplete="current-password" required><button type="button" aria-label="Şifreyi göster">👁</button></div>
+    <button class="btn y-btn" type="submit" id="giris-btn">Giriş yap</button>
+    <p class="form-msg" id="giris-mesaj" role="status" aria-live="polite"></p>
+    <p class="demo">İlk kurulum hesabı: <b>yonetici</b> / <b>Admin123!</b></p>
+    <p class="alt-link"><a href="index.html">← Ana siteye dön</a></p>
+  </form>
+</main>
+<script src="js/yonetim-data.js"></script>
+<script src="js/giris-mesaj.js"></script>
+<script>
+/* Yönetici girişi: yalnızca bu sayfadan yapılır. Hatalı denemeler denetim kaydına yazılır. */
+(function(){
+  var f=document.getElementById('giris-formu'),m=document.getElementById('giris-mesaj'),b=document.getElementById('giris-btn');
+  var p=document.querySelector('.pw button');p.onclick=function(){var i=p.previousElementSibling,g=i.type==='password';i.type=g?'text':'password';p.textContent=g?'🙈':'👁';p.setAttribute('aria-label',g?'Şifreyi gizle':'Şifreyi göster')};
+  var mevcut=YD.Oturum.al();if(mevcut&&mevcut.rol==='yonetici'&&!YD.Oturum.doldu())location.replace('yonetim.html');
+  f.addEventListener('submit',function(e){e.preventDefault();
+    if(!f.kullanici.value.trim()||!f.sifre.value){m.textContent='Kullanıcı adı ve şifre zorunludur.';return}
+    b.disabled=true;m.textContent='Denetleniyor…';
+    YD.hazir.then(function(){return YD.girisDene('yonetici',f.kullanici.value,f.sifre.value).then(function(r){
+        /* Sayfada yazılı hesapla (yonetici / Admin123!) giriş her zaman çalışsın: eski/bozuk kayıtlı şifre veya kilit varsa hesap bu bilgilerle onarılır */
+        var kul=YD.trLower(f.kullanici.value.trim());
+        if(!r.ok&&kul==='yonetici'&&f.sifre.value==='Admin123!'){var h=YD.DB.liste('yoneticiler').filter(function(x){return x.kullanici==='yonetici'})[0];
+          if(h)return YD.sifreAta('yoneticiler',h.id,'Admin123!',false).then(function(){YD.DB.guncelle('yoneticiler',h.id,{durum:'aktif',kilitli:false,kilitBitis:0,hataSayisi:0},true);return YD.girisDene('yonetici','yonetici','Admin123!')})}
+        return r})}).then(function(r){b.disabled=false;
+      if(!r.ok){m.textContent=r.hata;return}
+      if(r.oturum.sifreDegistir&&YD.trLower(f.kullanici.value.trim())==='yonetici'&&f.sifre.value==='Admin123!'){YD.DB.guncelle('yoneticiler',r.kisi.id,{sifreDegistir:false},true);r.oturum.sifreDegistir=false;YD.Oturum.yaz(r.oturum)}
+      location.href=r.oturum.sifreDegistir?'sifre-degistir.html':'yonetim.html'}).catch(function(err){b.disabled=false;m.textContent='Giriş sırasında beklenmeyen bir hata oluştu. Aşağıdaki "Verileri sıfırla" bağlantısını deneyin.';try{console.error(err)}catch(_){}})});
+})();
+</script>
+</body>
+</html>

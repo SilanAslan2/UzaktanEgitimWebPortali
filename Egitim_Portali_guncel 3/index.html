@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="doc.index">çağrı · Uzaktan Eğitim Merkezi</title>
+<meta name="description" content="çağrı: derse bir çağrı kadar yakın uzaktan eğitim merkezi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-sayfa="ana">
+
+<!-- 1. ÜST MENÜ (sabit). Mobilde hamburger: input + label ile JS'siz çalışır -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="çağrı ana sayfa">
+      <svg width="38" height="38" viewBox="35 25 130 165" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 42 L56 92 Q56 124 100 124 Q144 124 144 92 L144 42"/><path d="M100 124 L100 166 Q100 184 80 184"/><circle cx="100" cy="80" r="15" fill="#ff9f80" stroke="none"/></svg>
+      <span>çağrı</span>
+    </a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="burger" aria-label="Menüyü aç"><span></span></label>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#anasayfa" data-i18n="nav.anasayfa">Anasayfa</a>
+      <a href="#hakkimizda" data-i18n="nav.hakkimizda">Hakkımızda</a>
+      <a href="#iceriklerimiz" data-i18n="nav.icerik">İçeriklerimiz</a>
+      <a href="#iletisim" data-i18n="nav.iletisim">İletişim</a>
+      <a class="btn-login" href="giris.html"><span data-i18n="nav.giris">Giriş / Kayıt</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M13 8l4 4-4 4"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. KARŞILAMA -->
+<section id="anasayfa" class="hero">
+  <div class="container">
+    <div class="hero-box">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Uzaktan eğitim merkezi</p>
+      <h1 data-i18n-html="hero.baslik">Derse bir <em>çağrı</em> kadar yakınsın.</h1>
+      <p class="lead" data-i18n="hero.lead">Giriş yap, haftalık içeriklere ulaş, canlı derse katıl, sınavlarını ve başarını tek yerden takip et.</p>
+      <div id="cms-istatistik" class="cms-ist" hidden></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="giris.html" data-i18n="hero.giris">Giriş yap</a>
+        <a class="btn btn-ghost" href="#hakkimizda" data-i18n="hero.tani">Merkezi tanı</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SİTEYE YENİ GELENLER İÇİN: nasıl çalışır + sık sorulanlar -->
+<section id="nasil" class="section alt" data-for="ziyaretci">
+  <div class="container">
+    <h2 class="section-title" data-i18n="nasil.baslik">Nasıl çalışır?</h2>
+    <div class="steps">
+      <div class="card"><span class="n">1</span><h3 data-i18n="nasil.1b">Hesabına giriş yap</h3><p class="muted" data-i18n="nasil.1m">Öğrenciler okul numarasıyla kayıt olur; öğretim elemanları kurum tarafından tanımlanan hesapla giriş yapar.</p></div>
+      <div class="card"><span class="n">2</span><h3 data-i18n="nasil.2b">Derslerine katıl</h3><p class="muted" data-i18n="nasil.2m">Haftalık içerikler, materyaller ve canlı ders takvimi tek panelde.</p></div>
+      <div class="card"><span class="n">3</span><h3 data-i18n="nasil.3b">Ödev, quiz, başarı</h3><p class="muted" data-i18n="nasil.3m">Ödevini yükle, quiz çöz, notlarını ve ilerlemeni anlık takip et.</p></div>
+    </div>
+    <div class="role-pick">
+      <div class="card"><h3 data-i18n="rol.ogr.b">🎓 Öğrenciyim</h3><p class="muted" data-i18n="rol.ogr.m">Derslerime, ödevlerime ve sınavlarıma ulaşmak istiyorum.</p><div class="actions"><a class="btn btn-primary" href="ogrenci-kayit.html" data-i18n="rol.ogr.kayit">Öğrenci olarak kayıt ol</a><a class="btn btn-ghost" href="ogrenci-giris.html" data-i18n="rol.giris">Giriş yap</a></div></div>
+      <div class="card"><h3 data-i18n="rol.egt.b">👩‍🏫 Öğretim elemanıyım</h3><p class="muted" data-i18n="rol.egt.m">Ders içeriği, ödev, duyuru ve canlı ders yönetmek istiyorum.</p><div class="actions"><a class="btn btn-primary" href="egitmen-giris.html" data-i18n="rol.egt.giris">Eğitmen giriş yap</a></div></div>
+    </div>
+    <h3 data-i18n="sss.baslik">Sık sorulan sorular</h3>
+    <div class="faq">
+      <details><summary data-i18n="sss.1q">Giriş için ne gerekir?</summary><p class="muted" data-i18n="sss.1a">Öğrenciler okul numarası ve e-posta ile kayıt olur; öğretim elemanları kurum tarafından tanımlanan hesapla giriş yapar. Girişte kullanıcı adı ya da numara kullanılır.</p></details>
+      <details><summary data-i18n="sss.2q">Canlı derslere nasıl katılırım?</summary><p class="muted" data-i18n="sss.2a">Giriş yaptıktan sonra panelindeki canlı ders takviminden ya da bu sayfadaki "Derse katıl" düğmesinden katılabilirsin.</p></details>
+      <details><summary data-i18n="sss.3q">Ödevleri nasıl teslim ederim?</summary><p class="muted" data-i18n="sss.3a">Öğrenci panelindeki Ödevler bölümünden dosyanı yüklersin; öğretim elemanı notu girince panelinde görürsün.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 3. HAKKIMIZDA: solda otomatik değişen galeri, sağda metin -->
+<section id="hakkimizda" class="section" data-for="ziyaretci">
+  <div class="container">
+    <h2 class="section-title" data-i18n="hak.baslik">Hakkımızda</h2>
+    <div class="about card">
+      <div class="gallery" id="galeri" aria-roledescription="galeri" aria-label="Merkezimizden görseller">
+        <figure class="slide s1"><span aria-hidden="true">🎓</span><figcaption data-i18n="hak.c1">Canlı derslerle sınıf evinde</figcaption></figure>
+        <figure class="slide s2"><span aria-hidden="true">💬</span><figcaption data-i18n="hak.c2">Eğitmenlerle birebir iletişim</figcaption></figure>
+        <figure class="slide s3"><span aria-hidden="true">📈</span><figcaption data-i18n="hak.c3">Başarını adım adım takip et</figcaption></figure>
+        <div class="gallery-ctrl">
+          <button type="button" data-galeri="geri" aria-label="Önceki görsel">‹</button>
+          <button type="button" data-galeri="durdur" aria-label="Galeriyi durdur">❚❚</button>
+          <button type="button" data-galeri="ileri" aria-label="Sonraki görsel">›</button>
+        </div>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="about-text">
+        <p data-i18n="hak.p1">çağrı, öğrenciyle eğitmeni mesafeden bağımsız buluşturan uzaktan eğitim merkezidir. Kayıttan sertifikaya kadar tüm adımları tek portalda sunar.</p>
+        <p data-i18n="hak.p2">Canlı ders, haftalık içerik, ödev, sınav ve başarı takibi aynı panelde. Amacımız, öğrencinin her yerden derse "bir çağrı kadar" yakın olması.</p>
+        <ul class="stats">
+          <li><b>1.200+</b><span data-i18n="hak.s1">Öğrenci</span></li>
+          <li><b>12</b><span data-i18n="hak.s2">Ders</span></li>
+          <li><b>5</b><span data-i18n="hak.s3">Eğitmen</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. İÇERİKLERİMİZ: yatay kayan kartlar (js/data.js > ICERIKLER'den üretilir). Karta tıklayınca detay penceresi (modal) açılır -->
+<section id="iceriklerimiz" class="section alt" data-for="ziyaretci ogrenci">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="ic.baslik">İçeriklerimiz</h2>
+    </div>
+    <div class="strip">
+      <button type="button" class="strip-btn prev" data-kaydir="-1" aria-label="Sola kaydır">‹</button>
+      <button type="button" class="strip-btn next" data-kaydir="1" aria-label="Sağa kaydır">›</button>
+      <div class="track" id="icerik-seridi" tabindex="0" aria-label="İçerik galerisi"></div>
+    </div>
+    <p class="hint" data-i18n="ic.ipucu">Her karta tıklayınca dersle ilgili detaylı bilgi penceresi açılır.</p>
+  </div>
+</section>
+
+<!-- 7. DUYURULAR VE CANLI DERS -->
+<section id="duyurular" class="section">
+  <div class="container two-col">
+    <div>
+      <h2 class="section-title" data-i18n="duy.baslik">Duyurular</h2>
+      <ul class="news card" id="duyuru-listesi"></ul>
+    </div>
+    <aside class="live card" aria-label="Yaklaşan canlı ders">
+      <p class="eyebrow" data-i18n="live.eyebrow">Bir sonraki canlı ders</p>
+      <h3>Internet Tabanlı Teknolojiler I</h3>
+      <p>Perşembe, 19.00 · Dr. A. Yılmaz</p>
+      <a class="btn btn-primary" href="giris.html" data-i18n="live.katil">Derse katıl</a>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<!-- 8. İLETİŞİM VE ALT BİLGİ -->
+<footer id="iletisim" class="site-footer">
+  <div class="container foot-in">
+    <div>
+      <h2 data-i18n="ft.iletisim">İletişim</h2>
+      <p>iletisim@cagri.edu.tr<br>0 (312) 000 00 00<br>Ankara, Türkiye</p>
+    </div>
+    <div>
+      <h2 data-i18n="ft.baglanti">Bağlantılar</h2>
+      <p><a href="#hakkimizda" data-i18n="nav.hakkimizda">Hakkımızda</a><br><a href="#iceriklerimiz" data-i18n="nav.icerik">İçeriklerimiz</a><br><a href="giris.html" data-i18n="nav.giris">Giriş / Kayıt</a></p>
+    </div>
+    <p class="copy" data-i18n="ft.copy">© 2026 çağrı · Ders projesi örnek tasarımıdır</p>
+  </div>
+  <div class="container" style="text-align:right;padding:0 0 10px"><a href="yonetim-giris.html" rel="nofollow" style="font-size:12px;opacity:.55;color:inherit">Yönetim</a></div>
+</footer>
+
+<!-- İçerik penceresi (modal): içerik JS ile doldurulur -->
+<dialog id="ders-penceresi" aria-labelledby="modal-baslik">
+  <button type="button" class="close" data-kapat aria-label="Kapat">×</button>
+  <div class="modal-img" id="modal-ikon" aria-hidden="true"></div>
+  <h3 id="modal-baslik"></h3>
+  <p class="meta"><span id="modal-hoca"></span> · <span id="modal-sure"></span></p>
+  <p id="modal-aciklama"></p>
+  <h4 class="modal-alt" data-i18n="modal.konular">Bu derste neler var?</h4>
+  <ul class="modal-list" id="modal-konular"></ul>
+  <button type="button" class="btn btn-ghost" data-kapat data-i18n="modal.kapat">Kapat</button>
+</dialog>
+
+<script src="js/data.js" defer></script>
+<script src="js/yonetim-data.js" defer></script>
+<script src="js/tema.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/giris-mesaj.js" defer></script>
+</body>
+</html>

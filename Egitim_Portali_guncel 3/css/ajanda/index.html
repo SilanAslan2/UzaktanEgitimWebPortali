@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kişisel Dijital Ajanda</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="desk" id="desk">
+    <!-- Masa yüzeyi + masanın üstündeki eşyalar (JS ile eklenir) -->
+    <div class="surface" id="surface"></div>
+    <div class="vignette"></div>
+
+    <header class="toolbar">
+        <select id="month-sel" aria-label="Ay"></select>
+        <select id="year-sel" aria-label="Yıl"></select>
+        <button id="today-btn" class="tb">Bugün</button>
+        <span class="swatches" id="cover-sw" title="Kapak rengi"></span>
+        <span class="swatches" id="ink-sw" title="Yazı rengi"></span>
+        <button id="sticker-btn" class="tb">✨ Sticker</button>
+        <div id="sticker-tray" hidden></div>
+    </header>
+    <button id="back-to-desk" class="back-btn" aria-label="Masa görünümüne dön">↙ Masaya Dön</button>
+
+    <div class="wrap" id="wrap">
+        <button id="prev-page" class="nav-btn">◀ Önceki Hafta</button>
+        <main class="stage" id="stage" tabindex="0" role="button" aria-label="Ajandayı aç">
+            <div class="book" id="book">
+                <div class="board"></div>
+                <div class="pg left" id="bl"></div>
+                <div class="pg right" id="br"></div>
+                <div class="spiral" id="spiral"></div>
+                <div class="leaf" id="leaf"><div class="pg f"></div><div class="pg b"></div></div>
+                <div class="cover"><div class="cf"><h1>Ajanda</h1><p id="cover-year"></p></div><div class="cb"></div></div>
+            </div>
+        </main>
+        <button id="next-page" class="nav-btn">Sonraki Hafta ▶</button>
+    </div>
+    <p class="hint">Ajandayı açmak için tıkla</p>
+</div>
+
+<div id="todo-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2 id="modal-day-title">Gün Planı</h2>
+        <div class="todo-input-area">
+            <input type="text" id="todo-input" placeholder="Yeni görev ekle...">
+            <button id="add-todo-btn">Ekle</button>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

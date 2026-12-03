@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="doc.giris">Giriş / Kayıt · çağrı</title>
+<meta name="description" content="çağrı: derse bir çağrı kadar yakın uzaktan eğitim merkezi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-sayfa="secim">
+<header class="site-header"><div class="container header-in">
+<a class="logo" href="index.html" aria-label="çağrı ana sayfa">
+      <svg width="38" height="38" viewBox="35 25 130 165" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 42 L56 92 Q56 124 100 124 Q144 124 144 92 L144 42"/><path d="M100 124 L100 166 Q100 184 80 184"/><circle cx="100" cy="80" r="15" fill="#ff9f80" stroke="none"/></svg>
+      <span>çağrı</span>
+    </a>
+<nav class="nav simple" aria-label="Menü"><a href="index.html" data-i18n="nav.ana2">Ana sayfa</a></nav>
+</div></header>
+<main class="page"><div class="container">
+<div class="role-head"><h1 data-i18n="gs.baslik">Hoş geldiniz</h1><p data-i18n="gs.alt">Lütfen hesap türünüzü seçin.</p></div>
+<div class="role-grid">
+<section class="card role-card"><div class="ic" aria-hidden="true">🎓</div><h2 data-i18n="gs.ogr">Öğrenci</h2><p data-i18n="gs.ogrm">Derslerine, ödevlerine, sınavlarına ve başarı durumuna ulaş.</p>
+<div class="actions"><a class="btn btn-primary" href="ogrenci-giris.html" data-i18n="gs.giris">Giriş Yap</a><a class="btn btn-ghost" href="ogrenci-kayit.html" data-i18n="gs.kayit">Kayıt Ol</a></div></section>
+<section class="card role-card alt-r"><div class="ic" aria-hidden="true">👩‍🏫</div><h2 data-i18n="gs.egt">Öğretim elemanı</h2><p data-i18n="gs.egtm">Ders içeriği yükle, ödev değerlendir, canlı ders ve duyuru yönet.</p>
+<div class="actions"><a class="btn btn-primary" href="egitmen-giris.html" data-i18n="gs.giris">Giriş Yap</a></div></section>
+</div>
+</div></main>
+<div id="toast" role="status"></div>
+<script src="js/data.js" defer></script>
+<script src="js/yonetim-data.js" defer></script>
+<script src="js/tema.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/giris-mesaj.js" defer></script>
+</body>
+</html>

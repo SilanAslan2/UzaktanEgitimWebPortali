@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="doc.sifremi">Şifremi unuttum · çağrı</title>
+<meta name="description" content="çağrı: derse bir çağrı kadar yakın uzaktan eğitim merkezi.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-sayfa="sifre">
+<header class="site-header"><div class="container header-in">
+<a class="logo" href="index.html" aria-label="çağrı ana sayfa">
+      <svg width="38" height="38" viewBox="35 25 130 165" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 42 L56 92 Q56 124 100 124 Q144 124 144 92 L144 42"/><path d="M100 124 L100 166 Q100 184 80 184"/><circle cx="100" cy="80" r="15" fill="#ff9f80" stroke="none"/></svg>
+      <span>çağrı</span>
+    </a>
+<nav class="nav simple" aria-label="Menü"><a href="index.html" data-i18n="nav.ana2">Ana sayfa</a></nav>
+</div></header>
+<main class="page"><div class="container">
+
+<!-- Öğrenci / eğitmen: talep formu (?rol=ogrenci | ?rol=egitmen) -->
+<form class="card auth auth-one" id="sifre-formu" novalidate>
+  <span class="badge-rol" id="fp-rol" data-i18n="gi.rolO">Öğrenci</span>
+  <h1 data-i18n="fp.baslik">Şifremi unuttum</h1>
+  <p class="demo" data-i18n="fp.alt">Hesabını doğrulayabilmemiz için bilgilerini gir. Talebin yönetime iletilir.</p>
+  <label for="fp-kullanici" id="fp-kullanici-et" data-i18n="gi.kullO">Kullanıcı adı veya okul numarası</label>
+  <input id="fp-kullanici" name="kullanici" autocomplete="username">
+  <label for="fp-eposta" data-i18n="fp.eposta">Kayıtlı e-posta adresi</label>
+  <input id="fp-eposta" name="eposta" type="email" autocomplete="email">
+  <label for="fp-not" data-i18n="fp.not">Açıklama (isteğe bağlı)</label>
+  <input id="fp-not" name="not" type="text" maxlength="300">
+  <button class="btn btn-primary" type="submit" id="fp-btn" data-i18n="fp.btn">Talebi gönder</button>
+  <p class="form-msg" id="fp-mesaj" role="status" aria-live="polite"></p>
+  <p class="alt-link"><a href="ogrenci-giris.html" id="fp-geri" data-i18n="fp.geri">← Girişe dön</a></p>
+</form>
+
+<!-- Yönetici: güvenlik gereği form yok, bilgi gösterilir (?rol=yonetici) -->
+<section class="card auth auth-one" id="sifre-yonetici" hidden>
+  <h1 data-i18n="fp.yBaslik">Yönetici şifresi</h1>
+  <p data-i18n="fp.yMetin">Güvenlik gereği yönetici şifreleri bu sayfadan sıfırlanamaz. Başka bir süper yönetici, Kullanıcılar ve roller bölümünden şifreni sıfırlayabilir.</p>
+  <p class="alt-link"><a href="yonetim-giris.html" data-i18n="fp.geri">← Girişe dön</a></p>
+</section>
+
+</div></main>
+<div id="toast" role="status"></div>
+<script src="js/data.js" defer></script>
+<script src="js/yonetim-data.js" defer></script>
+<script src="js/tema.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/app.js" defer></script>
+<script>
+/* Şifremi unuttum: hesap bilgileri (kullanıcı adı/numara + e-posta) kayıtla eşleşirse yönetim panelindeki
+   "İletişim → Destek talepleri" listesine bir talep düşer. Eşleşme olsun olmasın kullanıcıya AYNI mesaj gösterilir
+   (hesabın var olup olmadığı dışarıdan anlaşılmasın). Aynı hesap için açık talep varsa ikincisi eklenmez. */
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.getElementById('sifre-formu');if(!f||!window.YD)return;
+  var q=new URLSearchParams(location.search).get('rol'),rol=(q==='egitmen'||q==='yonetici')?q:'ogrenci';
+  var T=function(k){return(window.CAGRI&&CAGRI.t)?CAGRI.t(k):k};
+  var m=document.getElementById('fp-mesaj'),b=document.getElementById('fp-btn');
+  function ceviri(e,k){e.setAttribute('data-i18n',k);e.textContent=T(k)}
+
+  if(rol==='yonetici'){f.hidden=true;document.getElementById('sifre-yonetici').hidden=false;return}
+  if(rol==='egitmen'){
+    ceviri(document.getElementById('fp-rol'),'gi.rolE');
+    ceviri(document.getElementById('fp-kullanici-et'),'gi.kullE');
+    document.getElementById('fp-geri').href='egitmen-giris.html';
+  }
+
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var kul=f.kullanici.value.trim(),ep=f.eposta.value.trim(),not=f.not.value.trim().slice(0,300);
+    m.style.color='';
+    if(!kul||!ep){m.textContent=T('fp.zorunlu');(kul?f.eposta:f.kullanici).focus();return}
+    if(!/^\S+@\S+\.\S+$/.test(ep)){m.textContent=T('fp.gecersiz');f.eposta.focus();return}
+    b.disabled=true;
+    YD.hazir.then(function(){
+      var tablo=rol==='egitmen'?'egitmenler':'ogrenciler',k=YD.trLower(kul),em=YD.trLower(ep);
+      var hesap=YD.DB.liste(tablo).filter(function(x){
+        var no=String(rol==='egitmen'?(x.sicil||''):(x.no||'')).toLowerCase();
+        return(YD.trLower(x.kullanici||'')===k||no===k)&&YD.trLower(x.eposta||'')===em})[0];
+      if(hesap){
+        var acik=YD.DB.liste('destek').some(function(d){return d.talepEden===hesap.id&&d.rol===rol&&d.konu==='Şifre sıfırlama talebi'&&d.durum!=='kapali'});
+        if(!acik)YD.DB.ekle('destek',{talepEden:hesap.id,rol:rol,konu:'Şifre sıfırlama talebi',metin:'Giriş ekranından şifre sıfırlama istendi.'+(not?' Not: '+not:''),oncelik:'normal',yanitlar:[],durum:'acik'});
+      }
+      m.style.color='var(--good,#1b7f4f)';m.textContent=T('fp.tamam');f.reset();
+    }).catch(function(){m.textContent='…';}).then(function(){b.disabled=false});
+  });
+});
+</script>
+</body>
+</html>

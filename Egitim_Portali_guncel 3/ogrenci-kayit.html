@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci kaydı · çağrı</title>
+<meta name="description" content="çağrı: derse bir çağrı kadar yakın uzaktan eğitim merkezi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-sayfa="giris" data-rol="ogrenci">
+<header class="site-header"><div class="container header-in">
+<a class="logo" href="index.html" aria-label="çağrı ana sayfa">
+      <svg width="38" height="38" viewBox="35 25 130 165" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 42 L56 92 Q56 124 100 124 Q144 124 144 92 L144 42"/><path d="M100 124 L100 166 Q100 184 80 184"/><circle cx="100" cy="80" r="15" fill="#ff9f80" stroke="none"/></svg>
+      <span>çağrı</span>
+    </a>
+<nav class="nav simple" aria-label="Menü"><a href="index.html" data-i18n="nav.ana2">Ana sayfa</a></nav>
+</div></header>
+<main class="page"><div class="container">
+<form class="card auth auth-one auth-wide" id="kayit-formu" novalidate>
+  <span class="badge-rol">Öğrenci</span>
+  <h1>Öğrenci kaydı</h1>
+  <p class="demo"><span class="req">*</span> işaretli alanlar zorunludur.</p>
+  <div class="fgrid">
+  <div><label for="k-isim">İsim <span class=req aria-hidden=true>*</span></label><input id="k-isim" name="isim" type="text" autocomplete="given-name"></div>
+  <div><label for="k-soyisim">Soyisim <span class=req aria-hidden=true>*</span></label><input id="k-soyisim" name="soyisim" type="text" autocomplete="family-name"></div>
+  <div><label for="k-okul">Okul / üniversite adı <span class=req aria-hidden=true>*</span></label><input id="k-okul" name="okul" type="text" autocomplete="organization"></div><div><label for="k-bolum">Bölüm / program <span class=req aria-hidden=true>*</span></label><input id="k-bolum" name="bolum" type="text" ></div><div><label for="k-no">Okul numarası <span class=req aria-hidden=true>*</span></label><input id="k-no" name="no" type="text" inputmode="numeric" maxlength="12"></div><div><label for="k-sinif">Sınıf <span class="req" aria-hidden="true">*</span></label><select id="k-sinif" name="sinif"><option value="">Seçin</option><option>Hazırlık</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+  <div><label for="k-eposta">E-posta <span class=req aria-hidden=true>*</span></label><input id="k-eposta" name="eposta" type="email" autocomplete="email"></div>
+  <div><label for="k-kullanici">Kullanıcı adı <span class=req aria-hidden=true>*</span></label><input id="k-kullanici" name="kullanici" type="text" autocomplete="username"></div>
+  <div><label for="k-sifre">Şifre (en az 8 karakter) <span class="req" aria-hidden="true">*</span></label><div class="pw"><input id="k-sifre" name="sifre" type="password" autocomplete="new-password"><button type="button" aria-label="Şifreyi göster">👁</button></div></div>
+  <div><label for="k-sifre2">Şifre tekrar <span class="req" aria-hidden="true">*</span></label><div class="pw"><input id="k-sifre2" name="sifre2" type="password" autocomplete="new-password"><button type="button" aria-label="Şifreyi göster">👁</button></div></div>
+  <label class="check full"><input type="checkbox" name="kabul" id="k-kabul"> <span>Kullanım koşullarını ve kişisel verilerin işlenmesini kabul ediyorum. <span class="req" aria-hidden="true">*</span></span></label>
+  </div>
+  <button class="btn btn-primary" type="submit">Kayıt Ol</button>
+  <p class="form-msg" id="kayit-mesaj" role="status"></p>
+  <p class="alt-link">Zaten hesabın var mı? <a href="ogrenci-giris.html">Giriş Yap</a></p>
+  <p class="alt-link"><a href="giris.html">← Hesap türünü değiştir</a></p>
+</form>
+</div></main>
+<div id="toast" role="status"></div>
+<script src="js/data.js" defer></script>
+<script src="js/yonetim-data.js" defer></script>
+<script src="js/tema.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/giris-mesaj.js" defer></script>
+</body>
+</html>

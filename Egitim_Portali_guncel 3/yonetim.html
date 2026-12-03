@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetim paneli · çağrı</title>
+<meta name="robots" content="noindex,nofollow">
+<!-- RBAC: oturum ve rol kontrolü, içerik görünmeden önce çalışır -->
+<script src="js/guard.js" data-rol="yonetici"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/yonetim.css">
+</head>
+<body class="y-app" data-rol="yonetici">
+<header class="y-top">
+  <button class="y-ikon-btn y-ham" id="ham" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
+  <button class="y-ikon-btn" id="daralt" type="button" aria-label="Kenar menüyü daralt/genişlet" title="Kenar menüyü daralt">⇔</button>
+  <a class="marka" href="#panel"><span id="hdr-kurum">çağrı</span><small>YÖNETİM PANELİ</small></a>
+  <form class="y-ara" id="genel-ara" role="search"><input type="search" id="genel-ara-i" placeholder="Öğrenci, eğitmen veya ders ara…" aria-label="Genel arama"></form>
+  <div class="y-menu-sar"><button class="y-ikon-btn" id="zil" type="button" aria-label="Bildirimler" aria-haspopup="true" aria-expanded="false">🔔<span class="y-rozet" id="zil-s" hidden></span></button><div class="y-acilir" id="zil-menu" hidden></div></div>
+  <button class="y-ikon-btn" id="tema" type="button" aria-label="Koyu / açık tema">🌓</button>
+  <div class="y-menu-sar"><button class="y-ikon-btn" id="prof" type="button" aria-haspopup="true" aria-expanded="false">👤 <span id="prof-ad"></span> ▾</button>
+    <div class="y-acilir" id="prof-menu" hidden><div class="m" id="prof-rol"></div><button class="m" id="sifre-d" type="button">🔑 Şifremi değiştir</button><a href="index.html" target="_blank" rel="noopener">🌐 Siteyi aç</a><button class="m" id="cikis" type="button">⎋ Çıkış yap</button></div></div>
+</header>
+<div class="y-gov">
+  <nav class="y-yan" id="yan" aria-label="Yönetim menüsü"></nav>
+  <main class="y-ana" id="ana" tabindex="-1"><div class="y-yuk">Yükleniyor…</div></main>
+</div>
+<div id="y-toast" aria-live="polite"></div>
+<noscript><p style="padding:16px">Yönetim paneli JavaScript gerektirir.</p></noscript>
+<script src="js/yonetim-data.js"></script>
+<script src="js/yonetim.js"></script>
+</body>
+</html>

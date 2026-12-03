@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şifre değiştir · çağrı</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/yonetim.css">
+</head>
+<body class="y-giris">
+<main class="y-giris-kutu">
+  <form class="y-giris-kart" id="sf" novalidate>
+    <div class="y-logo" aria-hidden="true">çağrı<small>GÜVENLİK</small></div>
+    <h1>Şifrenizi değiştirin</h1>
+    <p class="y-alt" id="neden">Devam etmek için geçici şifrenizi değiştirmeniz gerekir. Yeni şifre en az 8 karakter olmalı ve hem harf hem rakam içermelidir.</p>
+    <label for="eski">Mevcut (geçici) şifre</label><input id="eski" type="password" autocomplete="current-password" required>
+    <label for="yeni">Yeni şifre</label><input id="yeni" type="password" autocomplete="new-password" required>
+    <label for="yeni2">Yeni şifre (tekrar)</label><input id="yeni2" type="password" autocomplete="new-password" required>
+    <button class="btn y-btn" type="submit">Şifreyi kaydet</button>
+    <p class="form-msg" id="mesaj" role="alert"></p>
+    <p class="alt-link"><a href="#" id="cik">Çıkış yap</a></p>
+  </form>
+</main>
+<script src="js/yonetim-data.js"></script>
+<script>
+(function(){
+  var o=YD.Oturum.al(),m=document.getElementById('mesaj'),HEDEF={yonetici:'yonetim.html',egitmen:'egitmen.html',ogrenci:'ogrenci.html'},GIRIS={yonetici:'yonetim-giris.html',egitmen:'egitmen-giris.html',ogrenci:'ogrenci-giris.html'};
+  if(!o){location.replace('giris.html');return}
+  if(o.rol==='yonetici')document.body.classList.add('y-giris');
+  document.getElementById('cik').onclick=function(e){e.preventDefault();YD.Oturum.kapat();location.href=GIRIS[o.rol]};
+  document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();
+    var y=yeni.value;if(y!==yeni2.value){m.textContent='Yeni şifreler eşleşmiyor.';return}
+    YD.hazir.then(function(){return YD.sifreDegistir(o.rol,o.kisiId,eski.value,y)}).then(function(h){
+      if(h){m.textContent=h;return}m.style.color='var(--good,#1b7f4f)';m.textContent='Şifre değiştirildi. Yönlendiriliyorsunuz…';setTimeout(function(){location.href=HEDEF[o.rol]},900)}).catch(function(){m.textContent='Beklenmeyen bir hata oluştu, sayfayı yenileyin.'})});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="doc.egtgiris">Öğretim elemanı girişi · çağrı</title>
+<meta name="description" content="çağrı: derse bir çağrı kadar yakın uzaktan eğitim merkezi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-sayfa="giris" data-rol="egitmen">
+<header class="site-header"><div class="container header-in">
+<a class="logo" href="index.html" aria-label="çağrı ana sayfa">
+      <svg width="38" height="38" viewBox="35 25 130 165" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 42 L56 92 Q56 124 100 124 Q144 124 144 92 L144 42"/><path d="M100 124 L100 166 Q100 184 80 184"/><circle cx="100" cy="80" r="15" fill="#ff9f80" stroke="none"/></svg>
+      <span>çağrı</span>
+    </a>
+<nav class="nav simple" aria-label="Menü"><a href="index.html" data-i18n="nav.ana2">Ana sayfa</a></nav>
+</div></header>
+<main class="page"><div class="container">
+<form class="card auth auth-one" id="giris-formu" novalidate>
+  <span class="badge-rol" data-i18n="gi.rolE">Öğretim elemanı</span>
+  <h1 data-i18n="gi.egt">Öğretim elemanı girişi</h1>
+  <label for="g-kullanici" data-i18n="gi.kullE">Kullanıcı adı veya sicil numarası</label><input id="g-kullanici" name="kullanici" autocomplete="username">
+  <label for="g-sifre" data-i18n="gi.sifre">Şifre</label>
+  <div class="pw"><input id="g-sifre" name="sifre" type="password" autocomplete="current-password"><button type="button" aria-label="Şifreyi göster">👁</button></div>
+  <button class="btn btn-primary" type="submit" data-i18n="gi.btn">Giriş Yap</button>
+  <p class="form-msg" id="giris-mesaj" role="status"></p>
+  <p class="alt-link"><a href="sifremi-unuttum.html?rol=egitmen" data-i18n="gi.unuttum">Şifremi unuttum</a></p>
+  <p class="demo" data-i18n="gi.egtnot">Öğretim elemanı hesapları yalnızca yönetim tarafından oluşturulur; kayıt formu yoktur.</p>
+  <p class="alt-link"><a href="giris.html" data-i18n="gi.geri">← Hesap türünü değiştir</a></p>
+  <p class="demo">Deneme hesabı: egitmen / 123456</p>
+</form>
+</div></main>
+<div id="toast" role="status"></div>
+<script src="js/data.js" defer></script>
+<script src="js/yonetim-data.js" defer></script>
+<script src="js/tema.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/giris-mesaj.js" defer></script>
+</body>
+</html>

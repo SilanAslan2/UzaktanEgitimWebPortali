@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Öğrenci paneli · çağrı</title>
+<meta name="description" content="çağrı: derse bir çağrı kadar yakın uzaktan eğitim merkezi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- RBAC: oturum + rol kontrolü; yetkisiz kişi giriş sayfasına yönlendirilir -->
+<script src="js/guard.js" data-rol="ogrenci"></script>
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body data-page="ogrenci" data-area="ogrenci" data-rol="ogrenci">
+<div id="app">
+  <header class="top"><div class="top-in">
+    <a class="brand" href="index.html" aria-label="çağrı ana sayfa" style="display:flex;align-items:center;gap:11px;min-width:0">
+      <svg width="38" height="38" viewBox="35 25 130 165" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 42 L56 92 Q56 124 100 124 Q144 124 144 92 L144 42"/><path d="M100 124 L100 166 Q100 184 80 184"/><circle cx="100" cy="80" r="15" fill="#ff9f80" stroke="none"/></svg>
+      <div style="min-width:0"><b>çağrı</b><small>Uzaktan Eğitim Merkezi · Öğrenci paneli</small></div>
+    </a>
+    <div class="who"><span id="who-n"></span><div class="avatar" id="avatar" aria-hidden="true"></div><button class="btn light sm" data-act="logout" type="button" data-i18n="panel.cikis">Çıkış yap</button></div>
+  </div></header>
+  <div class="shell">
+    <nav class="side" aria-label="Panel modülleri"><div class="side-in"><ul class="nav" id="nav"></ul></div></nav>
+    <main class="main" id="main">
+      <section class="view" id="v-ogrenci" hidden></section>
+      <section class="view" id="v-katalog" hidden></section>
+      <section class="view" id="v-icerik" hidden></section>
+      <section class="view" id="v-materyal" hidden></section>
+      <section class="view" id="v-canli" hidden></section>
+      <section class="view" id="v-odev" hidden></section>
+      <section class="view" id="v-sinav" hidden></section>
+      <section class="view" id="v-duyuru" hidden></section>
+      <section class="view" id="v-basari" hidden></section>
+      <section class="view" id="v-takvim" hidden></section>
+      <section class="view" id="v-ajanda" hidden></section>
+      <p class="foot">Bu sayfadaki dersler, öğrenciler ve notlar örnek veridir.</p>
+    </main>
+  </div>
+</div>
+<div class="notifs" id="notifs" aria-live="assertive"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:16px">Bu panel JavaScript gerektirir.</p></noscript>
+<script src="js/yonetim-data.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/data.js" defer></script>
+<script src="js/tema.js" defer></script>
+<script src="js/panel-i18n.js" defer></script>
+<script src="js/panel-i18n-sozluk.js" defer></script>
+</body>
+</html>

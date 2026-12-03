@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr" data-bg="cloud" data-tex="leather" data-paper="cream">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dijital Ajanda</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&family=Lora:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="top">
+  <span class="brand">📒 Ajanda</span>
+  <select id="month-sel" aria-label="Ay"></select>
+  <select id="year-sel" aria-label="Yıl"></select>
+  <button id="today-btn" class="btn">Bugün</button>
+  <button id="close-btn" class="btn" title="Ajandayı kapat (Esc)">📕 Kapat</button>
+  <button id="panel-btn" class="btn pri">🎨 Kişiselleştir</button>
+</header>
+
+<main class="stage">
+  <div class="book" id="book">
+    <div class="board"></div>
+    <div class="spread" id="spread" data-dir="next">
+      <div class="pg l" id="pl"></div>
+      <div class="pg r" id="pr"></div>
+      <i class="cast l"></i><i class="cast r"></i>
+      <div class="leaf" id="leaf"></div>
+      <i class="spine"></i>
+    </div>
+    <div class="cover" id="cover" role="button" tabindex="0" aria-label="Ajandayı aç">
+      <div class="cf">
+        <span class="ribbon"></span>
+        <span class="ct"><b>Ajanda</b><em id="cover-year"></em><small>Açmak için tıkla</small></span>
+      </div>
+      <div class="cb"></div>
+    </div>
+  </div>
+</main>
+
+<button class="nav-btn l" id="prev" aria-label="Önceki hafta">‹</button>
+<button class="nav-btn r" id="next" aria-label="Sonraki hafta">›</button>
+
+<div class="ictl" id="ictl" hidden>
+  <span>Seçili süs</span>
+  <button data-a="rl" title="Sola döndür">⟲</button><button data-a="rr" title="Sağa döndür">⟳</button>
+  <button data-a="zo" title="Küçült">−</button><button data-a="zi" title="Büyüt">+</button>
+  <button data-a="del" title="Kaldır">🗑</button>
+</div>
+
+<aside id="panel" aria-label="Kişiselleştirme paneli"></aside>
+
+<div id="todo-modal" class="modal">
+  <div class="modal-content">
+    <button class="close-btn" aria-label="Kapat">&times;</button>
+    <h2 id="modal-day-title">Gün Planı</h2>
+    <div class="todo-input-area">
+      <input type="text" id="todo-input" placeholder="Yeni görev ekle...">
+      <button id="add-todo-btn" class="btn pri">Ekle</button>
+    </div>
+    <ul id="todo-list" class="todo-list"></ul>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
